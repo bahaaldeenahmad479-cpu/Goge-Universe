@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100d22">
+<meta name="description" content="A little universe made with love, for Logen.">
+<title>A Universe for Logen</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500;600&display=swap');
+:root{--bg:#0d0b1c;--panel:#17132b;--lav:#d9c8ff;--pink:#f1b9d8;--blue:#a9c8ff;--muted:#c7badb;--gold:#f2d8a6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:#fff8ff;font-family:"DM Sans",system-ui,sans-serif;overflow-x:hidden;direction:rtl}
+button{direction:rtl;letter-spacing:0;text-transform:none;font-family:system-ui,sans-serif}
+.topbar,.top-actions,.progress-wrap,.bottom-nav{direction:ltr}
+.brand{direction:ltr}
+.muted,.tiny,.story-item p,.story-item b,.letter-btn,.audio-panel{text-align:right}
+.story-item{border-left:0;border-right:2px solid #cba7ee;border-radius:14px 0 0 14px}
+.letter-btn{text-align:right}
+.letter-text{unicode-bidi:plaintext}
+.date{direction:ltr;text-align:center}
+@media(max-width:390px){.bottom-nav{gap:3px}.bottom-nav button{padding:9px 8px;font-size:8px}.progress{width:38px}.screen{padding-left:14px;padding-right:14px}}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.aurora{position:fixed;inset:-30%;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 18% 24%,#714bb544,transparent 36%),radial-gradient(ellipse at 80% 65%,#b84e8c30,transparent 34%),radial-gradient(ellipse at 52% 50%,#3458a32b,transparent 42%);filter:blur(24px);animation:aurora 22s ease-in-out infinite alternate}
+@keyframes aurora{to{transform:translate(3%,-2%) scale(1.08)}}
+main,.topbar,.bottom-nav{position:relative;z-index:1}
+.topbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:12px 15px;background:#100d22c9;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff12}
+.brand{font:500 18px "Cormorant Garamond",serif;letter-spacing:.08em}.brand span{color:var(--pink)}
+.top-actions{display:flex;align-items:center;gap:8px}.progress-wrap{display:flex;align-items:center;gap:7px;color:#c9bddb;font-size:9px;letter-spacing:.1em}.progress{width:55px;height:4px;background:#ffffff20;border-radius:10px;overflow:hidden}.progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--lav),var(--pink));transition:width .4s}
+.icon-btn{padding:9px 11px;font-size:10px;letter-spacing:0;min-width:38px}
+.screen{display:none;min-height:calc(100svh - 55px);padding:42px 18px 100px;align-items:center;justify-content:center}.screen.active{display:flex;animation:fadeup .65s ease both}
+@keyframes fadeup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.wrap{width:min(780px,100%);margin:auto;text-align:center}.eyebrow{text-transform:uppercase;letter-spacing:.24em;font-size:9px;color:var(--lav)}h1,h2,h3,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400}h1{font-size:clamp(54px,13vw,96px);line-height:.88;margin:22px 0 16px;text-shadow:0 0 42px #caa8ff55}h2{font-size:clamp(38px,9vw,59px);margin:10px 0 12px}h3{font-size:29px;margin:10px 0}.subtitle{font:italic 22px "Cormorant Garamond",serif;color:#e3d5f3;line-height:1.45}.muted{color:var(--muted);font-size:13px;line-height:1.8}.tiny{font-size:10px;color:#a99bbd;line-height:1.65}
+button{font:500 11px "DM Sans",sans-serif;letter-spacing:.11em;text-transform:uppercase;color:#fff;border:1px solid #ddcaff80;border-radius:99px;background:linear-gradient(120deg,#7756a7b5,#bd75a877);padding:13px 20px;cursor:pointer;box-shadow:0 0 25px #9d68df25;transition:.2s}
+button:active{transform:scale(.97)}button.secondary{background:#ffffff0b;border-color:#ffffff30;box-shadow:none}button:disabled{opacity:.35;cursor:not-allowed}
+.orbit-stage{height:235px;position:relative;display:grid;place-items:center;margin:8px auto 0;perspective:700px}
+.sun{width:102px;height:102px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff 0,#e9d3ff 8%,#a37bd3 29%,#574184 58%,#17132f 80%);box-shadow:0 0 35px #c9a3ff99,0 0 100px #9d68df55;animation:float 5s ease-in-out infinite;position:relative}
+.sun:after{content:"";position:absolute;inset:-22px -46px;border:1px solid #e8d5ff9c;border-radius:50%;transform:rotate(-23deg);box-shadow:0 0 16px #c7a2ff55}
+@keyframes float{50%{transform:translateY(-10px) rotate(5deg)}}
+.card{background:linear-gradient(145deg,#ffffff12,#ffffff06);border:1px solid #ffffff20;border-radius:22px;padding:19px;box-shadow:0 20px 70px #0005,inset 0 1px #ffffff13;text-align:left}
+.photo{width:100%;max-height:54svh;object-fit:contain;background:#0b0917;border-radius:13px;display:block}
+.date{color:var(--pink);letter-spacing:.2em;font-size:11px;margin:14px 0}
+.story-list{display:grid;gap:11px;margin:22px 0;text-align:left}.story-item{padding:15px;border-left:2px solid #cba7ee;border-radius:0 14px 14px 0;background:#ffffff0a}.story-item b{display:block;color:#f4dff4;font:500 23px "Cormorant Garamond",serif;margin-bottom:4px}.story-item p{margin:0;color:#c9bddb;font-size:12px;line-height:1.75}
+.signature{font:italic 24px "Cormorant Garamond",serif;color:#f1d9ff;margin:18px 0}
+.planet-scene{height:245px;position:relative;perspective:850px;display:grid;place-items:center;margin:8px auto 0;overflow:hidden}
+.space-core{width:75px;height:75px;border-radius:50%;background:radial-gradient(circle at 28% 25%,#fff,#d5c2ff 12%,#8468c0 42%,#211735 78%);box-shadow:0 0 28px #d5b9ff,0 0 90px #8d68d6;position:relative;z-index:2}
+.orbit{position:absolute;width:245px;height:100px;border:1px solid #e3cfff66;border-radius:50%;transform:rotateX(68deg) rotateZ(-20deg);animation:orbitSpin 18s linear infinite}
+.orbit.two{width:310px;height:132px;transform:rotateX(68deg) rotateZ(50deg);animation-duration:26s;border-color:#f0bfe955}
+.orbit.three{width:190px;height:165px;transform:rotateY(68deg) rotateZ(20deg);animation-duration:32s;border-color:#a9c8ff55}
+@keyframes orbitSpin{to{transform:rotateX(68deg) rotateZ(340deg)}}
+.moon{position:absolute;width:23px;height:23px;border-radius:50%;top:20px;left:34px;background:radial-gradient(circle at 30% 25%,#fff2dc,#d69cc4 45%,#4c315f);box-shadow:0 0 20px #e8b6e8}
+.planet-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px auto 0;max-width:580px}
+.planet{min-height:151px;border:1px solid #ffffff20;border-radius:19px;background:linear-gradient(145deg,#ffffff12,#ffffff04);padding:15px 9px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;cursor:pointer;transition:.25s;box-shadow:inset 0 1px #ffffff12}
+.planet:active{transform:scale(.97)}.planet .sphere{width:57px;height:57px;border-radius:50%;box-shadow:inset -12px -10px 20px #0007,0 0 24px #a88be955;position:relative;animation:float 5s ease-in-out infinite}
+.sphere.memory{background:radial-gradient(circle at 30% 25%,#ffe8c8,#b778a1 34%,#49376e 72%)}.sphere.love{background:radial-gradient(circle at 28% 25%,#ffe4f2,#df78b2 35%,#66386f 74%)}.sphere.dream{background:radial-gradient(circle at 30% 25%,#e0eaff,#7899d8 38%,#25365f 76%)}.sphere.heart{background:radial-gradient(circle at 30% 25%,#fff0d6,#d69b8c 34%,#6c426e 75%)}
+.planet strong{font:500 23px "Cormorant Garamond",serif}.planet small{color:#c3b4d7;font-size:9px;letter-spacing:.08em}
+.nicknames{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:17px 0}.nickname{padding:9px 13px;border:1px solid #e6c6ed55;background:#ffffff0a;border-radius:99px;color:#f5d9f1;font:20px "Cormorant Garamond",serif}
+.flower-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:20px 0}.flower{border:1px solid #ffffff20;border-radius:17px;padding:15px 8px;background:#ffffff09;cursor:pointer}.flower .petal{font-size:32px;display:block;filter:drop-shadow(0 0 12px #f4b5e9);transition:.35s}.flower.open .petal{transform:scale(1.25) rotate(12deg)}.flower span:last-child{display:block;font:21px "Cormorant Garamond",serif;margin-top:7px}
+.letter-grid{display:grid;gap:11px;margin:20px 0}.letter-btn{width:100%;text-align:left;text-transform:none;letter-spacing:0;padding:15px 17px;background:#ffffff0b;border:1px solid #ffffff24}.letter-btn b{font:23px "Cormorant Garamond",serif;display:block;color:#f6dff4}.letter-btn small{display:block;color:#c7badb;font-size:11px;margin-top:4px}
+.letter-text{white-space:pre-line;text-align:right;direction:rtl;font-family:serif;font-size:19px;line-height:2;color:#fff1fc;padding:18px;border-radius:16px;background:#ffffff0b;border:1px solid #ffffff20}
+.original-letter{width:100%;height:auto;max-height:72svh;object-fit:contain;background:#171329;border-radius:13px;display:block}
+.audio-panel{margin:18px auto;padding:15px;border:1px solid #ffffff20;border-radius:16px;background:#ffffff09;max-width:440px}.audio-panel audio{width:100%;height:36px}
+.final-box{width:145px;height:125px;margin:25px auto;position:relative;filter:drop-shadow(0 0 30px #dc9de988);cursor:pointer;transform-style:preserve-3d}
+.gift-base{position:absolute;bottom:0;left:8px;width:129px;height:84px;border-radius:8px 8px 13px 13px;background:linear-gradient(120deg,#a77bd1,#65428d 55%,#3e2a65);border:1px solid #e9cfff99}
+.gift-lid{position:absolute;top:26px;left:0;width:145px;height:27px;border-radius:7px;background:linear-gradient(100deg,#e7b5df,#a66ac0 55%,#734d9c);transition:.8s;transform-origin:left center}
+.gift-ribbon{position:absolute;top:26px;left:67px;width:13px;height:84px;background:#f7d8ed;z-index:2;opacity:.9}.gift-bow{position:absolute;top:6px;left:52px;font-size:36px;color:#f8d7f0;z-index:3}
+.final-box.open .gift-lid{transform:translate(-12px,-45px) rotate(-23deg)}.final-box.open{filter:drop-shadow(0 0 55px #ffbce9)}
+.actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:20px}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:6px;padding:9px 8px calc(9px + env(safe-area-inset-bottom));background:#100d22d9;backdrop-filter:blur(15px);border-top:1px solid #ffffff12}
+.bottom-nav button{padding:10px 11px;font-size:8px;letter-spacing:.04em;background:#ffffff09;border-color:#ffffff1c}
+.toast{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);z-index:9;background:#241b3b;border:1px solid #ffffff2a;border-radius:99px;padding:11px 15px;font-size:12px;color:#f8eaff;white-space:normal;text-align:center;width:max-content;max-width:90vw;box-shadow:0 8px 30px #0008;opacity:0;pointer-events:none;transition:.3s}.toast.show{opacity:1}
+.hidden{display:none!important}
+@media(min-width:650px){.planet-grid{grid-template-columns:repeat(4,1fr)}.planet{min-height:170px}.flower-grid{grid-template-columns:repeat(4,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+
+.love-story {
+  direction: rtl;
+  text-align: right;
+  white-space: pre-wrap;
+  line-height: 2.1;
+  font-family: "Noto Naskh Arabic", serif;
+  font-size: 17px;
+  color: #fff1f5;
+  background: rgba(30, 20, 45, 0.85);
+  padding: 22px;
+  border: 1px solid rgba(255, 210, 230, 0.25);
+  border-radius: 20px;
+  box-shadow: 0 0 30px rgba(220, 140, 255, 0.12);
+}
+
+</style>
+</head>
+<body dir="rtl">
+<div class="aurora"></div><canvas id="sky"></canvas>
+<header class="topbar">
+ <div class="brand">A UNIVERSE <span>✦</span> LOGEN</div>
+ <div class="top-actions">
+  <div class="progress-wrap"><span id="progressLabel">0 / 4 عوالم</span><div class="progress"><i id="progressBar"></i></div></div>
+  <button class="icon-btn secondary" id="musicToggle" onclick="toggleMusic()" aria-label="Toggle original ambient music">♫</button>
+ </div>
+</header>
+<main>
+<section class="screen active" id="welcome">
+ <div class="wrap">
+  <div class="eyebrow">A little world, made with love</div>
+  <div class="orbit-stage"><div class="sun"></div></div>
+  <h1>A Universe<br>for Logen</h1>
+  <p class="subtitle">
+      بين كل هالنجوم، في عالم صغير بيذكّرني فيكي...💙☄️</p>
+  <button onclick="showScreen('firstMemory')">Enter your universe ✦</button>
+  <p class="tiny" style="margin-top:18px">
+      رحلة صغيرة بين ذكرياتنا 🤭🫂</p>
+ </div>
+</section>
+
+<section class="screen" id="firstMemory">
+ <div class="wrap">
+  <div class="eyebrow">Our First Memory</div><h2>ذكرى ما بتغيب عن بالي</h2>
+  <div class="card">
+   <img class="photo" src="assets/logen-memory.jpg" alt="A cherished shared childhood photograph">
+   <p class="muted">
+       ونحنا طفولات صغار 🐣❤️🐥</p>
+   <div class="date">29 · 01 · 2023</div>
+   <div class="signature">لجونتي، لجونتي، أنا بحب لجونتي 🤭🫂❤️</div>
+   <p class="subtitle" style="font-size:23px">بحبك يا فراشة ورد 🤭💚</p>
+  </div>
+  <div class="actions"><button onclick="showScreen('galaxy')">Explore our galaxy ✦</button></div>
+ </div>
+</section>
+
+<section class="screen" id="galaxy">
+ <div class="wrap">
+  <div class="eyebrow">Explore our little galaxy</div><h2>Four little worlds</h2>
+  <p class="muted">
+      كل كوكب مخبّي جزء من حكايتنا...🌌❤️</p>
+  <div class="planet-scene" aria-label="A three-dimensional orbital scene made with CSS">
+   <div class="orbit"><span class="moon"></span></div><div class="orbit two"><span class="moon"></span></div><div class="orbit three"></div><div class="space-core"></div>
+  </div>
+  <div class="planet-grid">
+   <button class="planet" onclick="openPlanet('memories')"><span class="sphere memory"></span><strong>Memories</strong><small>من وين بلشت الحكاية</small></button>
+   <button class="planet" onclick="openPlanet('littlethings')"><span class="sphere love"></span><strong>Little Things</strong><small> 🤭❤️تفاصيل بحبها فيكي</small></button>
+   <button class="planet" onclick="openPlanet('heart')"><span class="sphere heart"></span><strong>Your Heart</strong><small>
+       إيمانك فيني 🥺❤️</small></button>
+   <button class="planet" onclick="openPlanet('dreams')"><span class="sphere dream"></span><strong>Our Dreams</strong><small>
+       أحلامنا الجاية💙🖇️💚</small></button>
+  </div>
+  <p class="tiny" id="unlockHint">
+      اكتشفي العوالم الأربعة لحتى تفتحي المفاجأة الأخيرة.😁❤️</p>
+ </div>
+</section>
+
+<section class="screen" id="memories">
+ <div class="wrap">
+  <div class="eyebrow">Memories · 01</div><h2>
+      بلّشت الحكاية بصحن بوشار 🥹</h2>
+  <div class="card">
+   <img class="photo" src="assets/logen-memory.jpg" alt="Our childhood photograph">
+   <p class="muted">
+       بتذكّر لما كنا صغار وشفتِك بالشارع، وكان بإيدِك صحن بوشار... من وقتها علقتي ببالي 🥰، ومع الأيام كبر هالإحساس وكبر معه الحب🥺🫂</p>
+   <p class="muted">
+       وكبرنا لحتى صرنا بالصف التاسع، وصرنا نروح عالدورات سوا. وفي يوم بالدورة، شفتك لابسة كنزتك السودا يلي مموّهة كمامِها 🤭... هداك المنظر جذبني إلك أكتر، وحبيتك فيه بطريقة ما بنساها.</p>
+   <div class="date">29 · 01 · 2023</div>
+   <p class="subtitle" style="font-size:25px">"لجين أنا حبيتك 🤭❤️"</p>
+   <p class="muted">هي أول مرة قلتلك فيها وبالحرف: «لجين أنا حبيتك 🤭❤️»</p>
+  </div>
+  <div class="story-list">
+   <div class="story-item"><b>☔ ركضتنا تحت المطر</b><p>
+       بتتذكري المرة يلي شتّت وكنا أنا وياكي عم نشوف بعض 🤭🤭 ركضنا سوا لحتى نحضن بعض تحت المطر...</p></div>
+   <div class="story-item"><b>🌙 دوا بنص الليل</b><p>
+       بتذكّر لما مرضتي وكنتي نايمة عند لمى، ونزلتلك الدوا بوقت متأخر بالليل 🥺❤️... كان كل همّي تكوني بخير وتحسي إني حدّك 🥺🫂</p></div>
+   <div class="story-item"><b>💌 بوسة بالهوا بباحة المدرسة</b><p>
+       ومرة كنا عم نمشي بباحة المدرسة، وشلحتلك بوسة بالهوا 🤭🤭💋.. وإنتِ خجلتي كتير وقتها. لهلأ بتذكّر هاللحظة وبضحك من قلبي 🤭❤️</p></div>
+  </div>
+  <button onclick="completeWorld('memories')">
+      خلّي هالذكرى بقلبي ✦</button>
+  <div class="actions"><button class="secondary" onclick="showScreen('galaxy')">Back to galaxy</button></div>
+ </div>
+</section>
+
+<section class="screen" id="littlethings">
+ <div class="wrap">
+  <div class="eyebrow">Little Things · 02</div><h2>تفاصيلك الصغيرة</h2>
+  <p class="muted">
+      يمكن تشوفيهن تفاصيل عادية، بس أنا بحب كل تفصيلة فيكي... وكل وحدة إلها مكان خاص بقلبي ❤️🫂</p>
+  <div class="flower-grid">
+   <button class="flower" onclick="revealFlower(this,'عيونِك')"><span class="petal">✿</span><span>عيونِك</span></button>
+   <button class="flower" onclick="revealFlower(this,'أسنانِك')"><span class="petal">❀</span><span>أسنانِك</span></button>
+   <button class="flower" onclick="revealFlower(this,'شعرِك')"><span class="petal">✿</span><span>شعرِك</span></button>
+   <button class="flower" onclick="revealFlower(this,'أنفِك')"><span class="petal">❀</span><span>أنفِك</span></button>
+   <button class="flower" onclick="revealFlower(this,'خدودِك')"><span class="petal">✿</span><span>خدودِك</span></button>
+   <button class="flower" onclick="revealFlower(this,'أضافرِك')"><span class="petal">❀</span><span>أضافرِك</span></button>
+   <button class="flower" onclick="revealFlower(this,'خوفِك عليّي')"><span class="petal">♡</span><span>خوفِك عليّي</span></button>
+  </div>
+  <div class="nicknames">
+   <span class="nickname">لجونتي</span><span class="nickname">جوجو 🤭💚🌹</span>
+   <span class="nickname">عصفورتي الصغرونة 🐣❤️</span><span class="nickname">فراشة ورد 🦋</span>
+  </div>
+  <p class="subtitle" style="font-size:25px">بحبك يا فراشة ورد 🤭💚</p>
+  <button onclick="completeWorld('littlethings')">كل هالتفاصيل بحبها ✦</button>
+  <div class="actions"><button class="secondary" onclick="showScreen('galaxy')">Back to galaxy</button></div>
+ </div>
+</section>
+
+<section class="screen" id="heart">
+ <div class="wrap">
+  <div class="eyebrow">Your Heart · 03</div><h2>
+  إيمانِك فيني 🥺🫂</h2>
+  <div class="card">
+   <div style="font-size:52px;text-align:center;margin:8px">♡</div>
+   <p class="subtitle">حبِك، ثقتِك، وإيمانِك فيني.</p>
+   <p class="muted">
+       أكتر شي بيخلّيني حس حالي محظوظ فيكي هو حبِك وثقتِك وإيمانِك فيني. إنتِ الداعم إلي، يلي دايماً بيشجّعني وبيخلّيني ضل راكض ورا أهدافي، وبيعطيني دافع اشتغل وأتعب كرمال مستقبلنا سوا 💚🖇️💙</p>
+   <p class="serif" style="font-size:28px;color:#f3d9f2;text-align:center">شكراً لأنك مؤمنة فيني ❤️</p>
+  </div>
+  <button onclick="completeWorld('heart')">رح ضل متذكّر هالشي ✦</button>
+  <div class="actions"><button class="secondary" onclick="showScreen('galaxy')">Back to galaxy</button></div>
+ </div>
+</section>
+
+<section class="screen" id="dreams">
+ <div class="wrap">
+  <div class="eyebrow">Our Dreams · 04</div><h2>لسّا أحلى صفحاتنا قدّام</h2>
+  <div class="card">
+   <p class="subtitle">لسّا عنا كتير حكايات لنعيشها ونكتبها سوا.</p>
+   <p class="muted">
+       لسّا في أماكن ما رحنا عليها، وأيام مطر ما عشناها سوا، وذكريات جديدة ناطرين نصنعها 🥺🫂... وأحلام عم نشتغل عليها خطوة خطوة ❤️🫂</p>
+   <p class="muted">
+       ما بعرف شو مخبّيلنا بكرا بكل تفاصيله، بس بعرف إني بدي ضل اسعى لمستقبل حلو، وانو انا الك وانتي الي 🥺❤️🫂</p>
+   <div class="signature" style="text-align:center">يوم ورا يوم، وحلم ورا حلم، وخطوة بخطوة. ♡</div>
+  </div>
+  <button onclick="completeWorld('dreams')">خلّينا نكمل نحلم سوا ✦</button>
+  <div class="actions"><button class="secondary" onclick="showScreen('galaxy')">Back to galaxy</button></div>
+ </div>
+</section>
+
+<section class="screen" id="letters">
+ <div class="wrap">
+  <div class="eyebrow">Love Letters · Open whenever you need</div><h2>رسائل إلك من قلبي</h2>
+  <p class="muted">كل ظرف فيه كلمة إلك... افتحي الرسالة يلي بتشبه شعورِك بهاللحظة.</p>
+  <div class="letter-grid">
+   <button class="letter-btn" onclick="openLetter('sad')"><b>لما تكوني زعلانة</b><small>حتى زعلك إله مكان بقلبي</small></button>
+   <button class="letter-btn" onclick="openLetter('miss')"><b>لما تشتاقيلي</b><small>رسالة من الشوق إلك</small></button>
+   <button class="letter-btn" onclick="openLetter('special')"><b>لما تحسي إنك مو مميزة</b><small>تذكّري قديش أنتِ مميزة</small></button>
+ 
+  </div>
+  <div id="letterDisplay" class="hidden"></div>
+  <div class="audio-panel">
+   <div class="serif" style="font-size:24px">صوتي إلك ❤️</div>
+   <p class="tiny">هون رح تسمعي تسجيلي إلك. بس حطّي الملف باسم <code>assets/audio/logen-voice.mp3</code> بعد ما تسجّليه.</p>
+   <audio controls preload="none"><source src="assets/audio/logen-voice.mp3" type="audio/mpeg">المتصفح ما عم يدعم تشغيل الصوت.</audio>
+  </div>
+  <div class="actions"><button class="secondary" onclick="showScreen('galaxy')">Back to galaxy</button></div>
+ </div>
+</section>
+
+<section class="screen" id="finale">
+ <div class="wrap">
+  <div class="eyebrow">The Final Surprise</div><h2>في شي صغير ناطرِك</h2>
+  <p class="subtitle">هدية صغيرة... بس معمولة بكل قلبي.</p>
+  <div class="final-box" id="gift" onclick="openGift()"><div class="gift-bow">♡</div><div class="gift-lid"></div><div class="gift-base"></div><div class="gift-ribbon"></div></div>
+  <p class="tiny" id="giftHint">المسي الهدية لحتى تفتحيها.</p>
+  <div id="finalMessage" class="hidden card">
+   <p class="subtitle">"لجونتي، لجونتي، أنا بحب لجونتي 🤭🫂❤️"</p>
+   <p class="serif" style="font-size:28px;color:#f3d9f2">
+       بهالكون الواسع، رح يضل في نجمة صغيرة اسمها لجين... إلها مكان ما بيشبهه مكان ❤️🫂🌌</p>
+   <p class="muted">بحبك يا فراشة ورد 🤭💚</p>
+   
+<div class="love-story" dir="rtl" lang="ar">
+  كان يا ما كان.....في قديم الزمان... وفي سالف العصر والأوان لحتى كان...
+  كان في شب وبنت صغار 😊 هالبنت كانت كتتيير حلوة 😊❤️..... لمرة من المرات اجتمعوا الشب والبنت والتقو بالشارع صدفة 😊... واجت عين الشب بعينها للبنت وكانت البنت عم تضحك بوجه الشب 😊❤️😊... المهم هالشب حبها للبنت بس ما اعترفلا بحبو وهيي كمان حبتو وما اعترفت....ضل حبهم لبعض شي سري بدون ما الطرف التاني يعرف بهالشي...وكان حب من أول نظرة 😌❤️ وكبرو الصغار 😊 وكبر حنين تجاه بعض...بس البنت كانت تتجاهل هالشب والشب ما كان يشيل عينيو عن هالبنت....والشب والبنت كانو أصدقاء كتير مقربين من بعض بس كان في مشاعر حب متبادلة بين بس ما كانو يعبرو عن هالحب....وهيككك بليلة من الليالي لاعترف الشب لهالبنت بحبو الها وهيي بادلتو واعترفتلو بهالمشاعر 😊❤️😊 ووعدوا بعض انن يكفو العمر سوا 🫂❤️😌 ايدو بايدها لآخر العمر وع المرة قبل الحلوة 🫂❤️ وعلى الرغم من انو وسيلة التواصل هيي الموبايل وعلى رغم بعدن عن بعض بالمكان وقلة اللقاء بس قلوبن متصلة ببعضها وارواحهن معلقة ببعضها ومستحيل يكون في طرف بدون التاني وكل العوائق يلي بيمرو فيها مارح تأثر عليهن....وهلق عايشين أحلا وأصدق قصة حب ❤️❤️🫂😌
+</div>
+
+  </div>
+ </div>
+</section>
+</main>
+<nav class="bottom-nav">
+ <button onclick="showScreen('welcome')">Home</button>
+ <button onclick="showScreen('galaxy')">Galaxy</button>
+ <button onclick="showScreen('letters')">Letters</button>
+ <button onclick="goFinale()">Surprise</button>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const completed=new Set(JSON.parse(localStorage.getItem('logenWorldsV31')||'[]'));
+function updateProgress(){
+ const n=completed.size;document.getElementById('progressLabel').textContent=`${n} / 4 عوالم`;
+ document.getElementById('progressBar').style.width=(n*25)+'%';
+ document.getElementById('unlockHint').textContent=n===4?'اكتشفتي العوالم الأربعة... والمفاجأة صارت جاهزة.':'اكتشفي العوالم الأربعة لحتى تفتحي المفاجأة الأخيرة.';
+}
+function showScreen(id){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ const el=document.getElementById(id);if(el)el.classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function openPlanet(id){showScreen(id)}
+function completeWorld(id){
+ completed.add(id);localStorage.setItem('logenWorldsV31',JSON.stringify([...completed]));updateProgress();
+ toast(completed.size===4?'اكتشفتي العوالم الأربعة! المفاجأة صارت إلك.':'صار عندِك جزء جديد من عالمنا. ✦');
+ showScreen('galaxy');
+}
+function goFinale(){if(completed.size===4)showScreen('finale');else{showScreen('galaxy');toast('Discover all four planets first. ✨')}}
+function revealFlower(el,label){el.classList.add('open');toast('بحب هالتفصيلة فيكي: '+label+' ❤️')}
+const poems={
+ sad:`وَتَبْسِمُ إِنْ رَضِيَتْ كَالْبَدْرِ مُكْتَمِلاً
+وَتَزْدَادُ حُسْناً إِذَا مَا جَاءَهَا الْغَضَبُ
+حَتَّى عُبُوسُكِ فِي عَيْنَيَّ مَلْحَمَةٌ
+يَغَارُ مِنْ سِحْرِهَا التَّارِيخُ وَالْأَدَبُ`,
+ miss:`وَتَشْتَاقُنِي فَيَنْطِقُ فِي هَوَاهَا
+حَنِينٌ لَا يُرَدُّ وَلَا يُعَابُ
+كَأَنَّ الشَّوْقَ حِينَ يَمُرُّ فِيهَا
+يَفِيضُ بِهِ عَلَى الدُّنْيَا السَّحَابُ`,
+ special:`تَقُولُ: لَسْتُ فِي الْحُسْنِ مِثْلاً
+فَأَبْسِمُ: كَيْفَ وَالْحُسْنُ ابْتِدَاؤُكْ؟
+وَإِنْ يَكُ فِي الْوَرَى أَلْفٌ جَمِيلٌ
+فَأَنْتِ الْفَرْدُ، وَالْبَاقِي فَضَاؤُكْ`
+};
+function openLetter(type){
+ const box=document.getElementById('letterDisplay');box.classList.remove('hidden');
+ if(type==='open'){
+  box.innerHTML='<h3 class="serif">الرسالة المفتوحة</h3><p class="tiny">الصورة الأصلية كما وصلتني، بدون إعادة كتابة أو تعديل على الكلام.</p><img class="original-letter" src="assets/open-letter-original.jpg" alt="صورة الرسالة الأصلية">';
+ }else{
+  box.innerHTML='<div class="letter-text" lang="ar" dir="rtl">'+poems[type]+'</div>';
+ }
+ box.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function openGift(){
+ if(completed.size!==4){toast('The four little worlds are still waiting for you.');return}
+ document.getElementById('gift').classList.add('open');
+ document.getElementById('giftHint').textContent='هالعالم الصغير معمول إلك إنتِ.';
+ document.getElementById('finalMessage').classList.remove('hidden');
+}
+let toastTimer;
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2500)}
+updateProgress();
+
+// Original generated-in-browser ambient music: soft piano-like notes + cinematic pad.
+// Starts only after the visitor taps the music button (browser audio policy).
+let audioCtx=null,musicOn=false,musicTimer=null,noteIndex=0;
+function playMusicNote(){
+ if(!audioCtx||!musicOn)return;
+ const now=audioCtx.currentTime;
+ const notes=[261.63,329.63,392.00,493.88,392.00,329.63,293.66,349.23];
+ const freq=notes[noteIndex%notes.length];noteIndex++;
+ const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+ osc.type='sine';osc.frequency.setValueAtTime(freq,now);
+ gain.gain.setValueAtTime(0.0001,now);gain.gain.exponentialRampToValueAtTime(.035,now+.08);gain.gain.exponentialRampToValueAtTime(.0001,now+1.5);
+ osc.connect(gain);gain.connect(audioCtx.destination);osc.start(now);osc.stop(now+1.6);
+ // A quiet warm pad gives the sequence a cinematic, dreamy bed.
+ const pad=audioCtx.createOscillator(),pg=audioCtx.createGain();
+ pad.type='triangle';pad.frequency.setValueAtTime(freq/2,now);
+ pg.gain.setValueAtTime(.0001,now);pg.gain.linearRampToValueAtTime(.009,now+.35);pg.gain.linearRampToValueAtTime(.0001,now+2.7);
+ pad.connect(pg);pg.connect(audioCtx.destination);pad.start(now);pad.stop(now+2.8);
+}
+async function toggleMusic(){
+ const btn=document.getElementById('musicToggle');
+ if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC){toast('المتصفح ما عم يدعم تشغيل الصوت.');return}audioCtx=new AC()}
+ if(musicOn){musicOn=false;clearInterval(musicTimer);btn.textContent='♫';btn.setAttribute('aria-label','Turn music on');toast('وقفنا الموسيقى شوي.');return}
+ await audioCtx.resume();musicOn=true;btn.textContent='Ⅱ';btn.setAttribute('aria-label','Pause music');playMusicNote();musicTimer=setInterval(playMusicNote,1750);toast('عم تسمعي لحن صغير معمول لهالعالم. ✨');
+}
+
+// Lightweight animated starfield.
+const canvas=document.getElementById('sky'),ctx=canvas.getContext('2d');let stars=[],w=0,h=0,dpr=1;
+function resize(){dpr=Math.min(devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);stars=Array.from({length:Math.min(115,Math.floor(w*h/5600))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.25+.25,a:Math.random()*.55+.2,s:Math.random()*.008+.002,p:Math.random()*6.28}))}
+function draw(t){ctx.clearRect(0,0,w,h);for(const s of stars){ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle=`rgba(239,225,255,${Math.max(.07,s.a+Math.sin(t*s.s+s.p)*.18)})`;ctx.fill()}requestAnimationFrame(draw)}
+addEventListener('resize',resize,{passive:true});resize();requestAnimationFrame(draw);
+
+
+
+
+
+</script>
+</body></html>
